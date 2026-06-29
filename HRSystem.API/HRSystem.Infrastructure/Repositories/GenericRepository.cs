@@ -1,8 +1,9 @@
 ﻿using HRSystem.Application.Interfaces.Repositories;
+using HRSystem.Application.Specifications;
 using HRSystem.Domain.Common;
 using HRSystem.Infrastructure.Persistence;
+using HRSystem.Infrastructure.Specifications;
 using Microsoft.EntityFrameworkCore;
-
 namespace HRSystem.Infrastructure.Repositories
 {
     public class GenericRepository<T>:IGenericRepository<T> where T : BaseEntity
@@ -25,6 +26,13 @@ namespace HRSystem.Infrastructure.Repositories
             return await _dbSet.ToListAsync();
         }
 
+        public async Task<List<T>> GetBySpecification(BaseSpecification<T>  spec, CancellationToken cancellationToken = default)
+        {
+            var query = SpecificationEvaluator<T>
+           .GetQuery(_dbSet.AsQueryable(), spec);
+
+            return await query.ToListAsync();
+        }
         public async Task Add(T entity, CancellationToken cancellationToken = default)
         {
             entity.CreatedAt = DateTime.UtcNow;
@@ -38,9 +46,6 @@ namespace HRSystem.Infrastructure.Repositories
            _dbSet.Remove(entity); 
         }
 
-        public IQueryable<T> Query()
-        {
-            return _dbSet.AsQueryable();
-        }
+       
     }
 }

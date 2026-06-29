@@ -1,4 +1,5 @@
-﻿using HRSystem.Domain.Common;
+﻿using HRSystem.Application.Specifications;
+using HRSystem.Domain.Common;
 
 namespace HRSystem.Application.Interfaces.Repositories
 {
@@ -10,9 +11,9 @@ namespace HRSystem.Application.Interfaces.Repositories
 
         Task Add(T entity, CancellationToken cancellationToken = default);
 
-
+        Task<List<T>> GetBySpecification(BaseSpecification<T> spec, CancellationToken cancellationToken = default);
        void Delete(T entity, CancellationToken cancellationToken = default);
 
-        IQueryable<T> Query();
+
     }
 }

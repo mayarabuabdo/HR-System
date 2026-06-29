@@ -1,6 +1,8 @@
-﻿namespace HRSystem.Application.DTOs.Department
+﻿using HRSystem.Application.Common.Models;
+
+namespace HRSystem.Application.DTOs.Department
 {
-    public class DepartmentQueries
+    public class DepartmentQueries:BaseQuery
     {
         public string? Name { get; set; }
     }
