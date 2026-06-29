@@ -1,6 +1,6 @@
 ﻿{
   "profiles": {
-    "YourApiProjectName": {
+    "HRSystem": {
       "commandName": "Project",
       "launchBrowser": true,
       "launchUrl": "swagger",
